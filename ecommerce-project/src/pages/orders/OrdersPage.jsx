@@ -1,8 +1,8 @@
 import { Link } from 'react-router';
-import { Header } from './components/Header.jsx';
+import { Header } from '../components/Header.jsx';
 import axios from 'axios';
 import dayjs from 'dayjs';
-import { formatMony } from '../utils/mony.js';
+import { formatMony } from '../../utils/mony.js';
 import { useState, useEffect, Fragment } from 'react';
 import './OrdersPage.css';
 
