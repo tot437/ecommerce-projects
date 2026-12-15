@@ -15,11 +15,16 @@ export function CheckoutPage({ cart = [], setCart }) {
   }, [cart]);
 
   useEffect(() => {
-    axios.get('/api/delivery-options?expand=estimatedDeliveryTime').then((response) => {
-      setDeliveryOptions(response.data);
-    }).catch((error) => {
-      console.error(error);
-    });
+    const fetchCheckoutData = async () => {
+      try {
+        const response = await axios.get('/api/delivery-options?expand=estimatedDeliveryTime');
+        setDeliveryOptions(response.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchCheckoutData();
   }, []);
 
   const currentCart = setCart ? cart : localCart;
