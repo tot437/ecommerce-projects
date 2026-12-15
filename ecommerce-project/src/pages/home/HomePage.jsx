@@ -4,7 +4,7 @@ import { Header } from '../components/Header.jsx';
 import './HomePage.css';
 import { ProductsGrid } from './productsGrid.jsx'
 
-export function HomePage({ cart = [] }) {
+export function HomePage({ cart = [], loadCart }) {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
@@ -26,7 +26,7 @@ export function HomePage({ cart = [] }) {
       <Header cart={cart} />
 
       <div className="home-page">
-        <ProductsGrid products={products} />
+        <ProductsGrid products={products} loadCart={loadCart} />
       </div>
     </>
   );
