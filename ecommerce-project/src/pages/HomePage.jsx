@@ -4,13 +4,15 @@ import { Header } from './components/Header.jsx';
 import { formatMony } from '../utils/mony.js';
 import './HomePage.css';
 
-export function HomePage({ cart }) {
+export function HomePage({ cart = [] }) {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
     axios.get('/api/products').then(
       (response) => {
-        setProducts(response.data)
+        setProducts(response.data);
+      }).catch((error) => {
+        console.error(error);
       });
 
   }, []);

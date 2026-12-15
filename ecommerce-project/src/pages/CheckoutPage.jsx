@@ -6,7 +6,7 @@ import axios from 'axios';
 import dayjs from 'dayjs';
 import { useState, useEffect } from 'react';
 
-export function CheckoutPage({ cart, setCart }) {
+export function CheckoutPage({ cart = [], setCart }) {
   const [deliveryOptions, setDeliveryOption] = useState([]);
   const [localCart, setLocalCart] = useState(cart);
 
@@ -17,6 +17,8 @@ export function CheckoutPage({ cart, setCart }) {
   useEffect(() => {
     axios.get('/api/delivery-options?expand=estimatedDeliveryTime').then((response) => {
       setDeliveryOption(response.data);
+    }).catch((error) => {
+      console.error(error);
     });
   }, []);
 
@@ -45,6 +47,44 @@ export function CheckoutPage({ cart, setCart }) {
     );
   }
 
+  function getPaymentSummary() {
+    let totalItems = 0;
+    let productCostCents = 0;
+    let shippingCostCents = 0;
+
+    currentCart.forEach((cartItem) => {
+      const quantity = cartItem.quantity || 0;
+      const priceCents = cartItem.product?.priceCents || 0;
+
+      totalItems += quantity;
+      productCostCents += priceCents * quantity;
+
+      const selectedDeliveryOption =
+        deliveryOptions.find(
+          (deliveryOption) => deliveryOption.id === cartItem.deliveryOptionId
+        ) || deliveryOptions[0];
+
+      if (selectedDeliveryOption) {
+        shippingCostCents += selectedDeliveryOption.priceCents || 0;
+      }
+    });
+
+    const totalCostBeforeTaxCents = productCostCents + shippingCostCents;
+    const taxCents = Math.round(totalCostBeforeTaxCents * 0.1);
+    const totalCostCents = totalCostBeforeTaxCents + taxCents;
+
+    return {
+      totalItems,
+      productCostCents,
+      shippingCostCents,
+      totalCostBeforeTaxCents,
+      taxCents,
+      totalCostCents,
+    };
+  }
+
+  const paymentSummary = getPaymentSummary();
+
   return (
     <>
       <title>Checkout</title>
@@ -59,7 +99,7 @@ export function CheckoutPage({ cart, setCart }) {
           </div>
 
           <div className="checkout-header-middle-section">
-            Checkout (<Link className="return-to-home-link" to="/">3 items</Link>)
+            Checkout (<Link className="return-to-home-link" to="/">{paymentSummary.totalItems} items</Link>)
           </div>
 
           <div className="checkout-header-right-section">
@@ -167,28 +207,38 @@ export function CheckoutPage({ cart, setCart }) {
             </div>
 
             <div className="payment-summary-row">
-              <div>Items (3):</div>
-              <div className="payment-summary-money">$42.75</div>
+              <div>Items ({paymentSummary.totalItems}):</div>
+              <div className="payment-summary-money">
+                {formatMony(paymentSummary.productCostCents)}
+              </div>
             </div>
 
             <div className="payment-summary-row">
               <div>Shipping &amp; handling:</div>
-              <div className="payment-summary-money">$4.99</div>
+              <div className="payment-summary-money">
+                {formatMony(paymentSummary.shippingCostCents)}
+              </div>
             </div>
 
             <div className="payment-summary-row subtotal-row">
               <div>Total before tax:</div>
-              <div className="payment-summary-money">$47.74</div>
+              <div className="payment-summary-money">
+                {formatMony(paymentSummary.totalCostBeforeTaxCents)}
+              </div>
             </div>
 
             <div className="payment-summary-row">
               <div>Estimated tax (10%):</div>
-              <div className="payment-summary-money">$4.77</div>
+              <div className="payment-summary-money">
+                {formatMony(paymentSummary.taxCents)}
+              </div>
             </div>
 
             <div className="payment-summary-row total-row">
               <div>Order total:</div>
-              <div className="payment-summary-money">$52.51</div>
+              <div className="payment-summary-money">
+                {formatMony(paymentSummary.totalCostCents)}
+              </div>
             </div>
 
             <button className="place-order-button button-primary">
