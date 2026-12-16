@@ -24,7 +24,7 @@ export function Product({ product, loadCart }) {
       </div>
 
       <div className="product-rating-container">
-        <img
+        <img data-testid="product-image"
           className="product-rating-stars"
           src={`images/ratings/rating-${product.rating?.stars * 10}.png`}
           alt={`${product.rating?.stars} out of 5 stars`}
