@@ -3,7 +3,7 @@ import axios from 'axios';
 import { useNavigate } from 'react-router';
 import { useState } from 'react';
 
-export function PaymentSummary({ paymentSummary = {}, cart = [], updateCart }) {
+export function PaymentSummary({ paymentSummary = {}, cart = [], updateCart, loadCart }) {
   const navigate = useNavigate();
   const [isPlacingOrder, setIsPlacingOrder] = useState(false);
 
@@ -16,7 +16,7 @@ export function PaymentSummary({ paymentSummary = {}, cart = [], updateCart }) {
     totalCostCents = 0,
   } = paymentSummary;
 
-  async function handlePlaceOrder() {
+  const createOrder = async () => {
     if (cart.length === 0 || isPlacingOrder) {
       return;
     }
@@ -28,14 +28,21 @@ export function PaymentSummary({ paymentSummary = {}, cart = [], updateCart }) {
         paymentSummary,
       });
 
-      updateCart?.([]);
+      if (typeof updateCart === 'function') {
+        updateCart([]);
+      }
+      if (typeof loadCart === 'function') {
+        await loadCart();
+      }
+      localStorage.setItem('cartUpdatedAt', Date.now().toString());
+      window.dispatchEvent(new Event('cartUpdated'));
       navigate('/orders');
     } catch (error) {
       console.error(error);
     } finally {
       setIsPlacingOrder(false);
     }
-  }
+  };
 
   return (
     <>
@@ -81,7 +88,7 @@ export function PaymentSummary({ paymentSummary = {}, cart = [], updateCart }) {
 
         <button
           className="place-order-button button-primary"
-          onClick={handlePlaceOrder}
+          onClick={createOrder}
           disabled={cart.length === 0 || isPlacingOrder}
         >
           {isPlacingOrder ? 'Placing order...' : 'Place your order'}

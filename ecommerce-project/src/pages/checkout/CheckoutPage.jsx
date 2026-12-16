@@ -116,6 +116,7 @@ export function CheckoutPage({ cart = [], setCart, loadCart }) {
             paymentSummary={paymentSummary}
             cart={currentCart}
             updateCart={updateCart}
+            loadCart={loadCart}
           />
         </div>
       </div>
