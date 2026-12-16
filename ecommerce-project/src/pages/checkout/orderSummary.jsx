@@ -1,4 +1,5 @@
 import dayjs from 'dayjs';
+import axios from 'axios';
 import { formatMony } from '../../utils/mony.js';
 import { DeliveryOptions } from './deliveryOptions.jsx';
 
@@ -14,6 +15,7 @@ function getDeliveryDateString(deliveryOption) {
   return dayjs().add(daysToAdd, 'day').format('dddd, MMMM D');
 }
 
+
 export function OrderSummary({ cart = [], deliveryOptions = [], onDeliveryOptionChange, loadCart }) {
   return (
     <>
@@ -25,6 +27,10 @@ export function OrderSummary({ cart = [], deliveryOptions = [], onDeliveryOption
             ) || deliveryOptions[0];
 
           const product = cartItem.product || {};
+          const deleateCartItems = async () => {
+            await axios.delete(`/api/cart-items/${cartItem.productId}`);
+            await loadCart();
+          };
 
           return (
             <div key={cartItem.productId} className="cart-item-container">
@@ -53,7 +59,7 @@ export function OrderSummary({ cart = [], deliveryOptions = [], onDeliveryOption
                     <span className="update-quantity-link link-primary">
                       Update
                     </span>
-                    <span className="delete-quantity-link link-primary">
+                    <span className="delete-quantity-link link-primary" onClick={deleateCartItems}>
                       Delete
                     </span>
                   </div>
