@@ -6,7 +6,7 @@ import { OrderSummary } from './orderSummary.jsx';
 import axios from 'axios';
 import { useState, useEffect } from 'react';
 
-export function CheckoutPage({ cart = [], setCart }) {
+export function CheckoutPage({ cart = [], setCart, loadCart }) {
   const [deliveryOptions, setDeliveryOptions] = useState([]);
   const [localCart, setLocalCart] = useState(cart);
 
@@ -25,7 +25,7 @@ export function CheckoutPage({ cart = [], setCart }) {
     };
 
     fetchCheckoutData();
-  }, []);
+  }, [cart]);
 
   const currentCart = setCart ? cart : localCart;
   const updateCart = setCart ? setCart : setLocalCart;
@@ -109,6 +109,7 @@ export function CheckoutPage({ cart = [], setCart }) {
             cart={currentCart}
             deliveryOptions={deliveryOptions}
             onDeliveryOptionChange={handleDeliveryOptionChange}
+            loadCart={loadCart}
           />
 
           <PaymentSummary

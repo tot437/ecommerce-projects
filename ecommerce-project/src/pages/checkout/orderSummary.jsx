@@ -14,7 +14,7 @@ function getDeliveryDateString(deliveryOption) {
   return dayjs().add(daysToAdd, 'day').format('dddd, MMMM D');
 }
 
-export function OrderSummary({ cart = [], deliveryOptions = [], onDeliveryOptionChange }) {
+export function OrderSummary({ cart = [], deliveryOptions = [], onDeliveryOptionChange, loadCart }) {
   return (
     <>
       <div className="order-summary">
@@ -64,6 +64,7 @@ export function OrderSummary({ cart = [], deliveryOptions = [], onDeliveryOption
                   selectedDeliveryOption={selectedDeliveryOption}
                   deliveryOptions={deliveryOptions}
                   onDeliveryOptionChange={onDeliveryOptionChange}
+                  loadCart={loadCart}
                 />
               </div>
             </div>

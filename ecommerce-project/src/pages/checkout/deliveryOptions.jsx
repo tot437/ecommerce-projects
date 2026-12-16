@@ -1,4 +1,5 @@
 import dayjs from 'dayjs';
+import axios from 'axios';
 import { formatMony } from '../../utils/mony.js';
 
 function getDeliveryDateString(deliveryOption) {
@@ -13,15 +14,26 @@ function getDeliveryDateString(deliveryOption) {
   return dayjs().add(daysToAdd, 'day').format('dddd, MMMM D');
 }
 
+
 export function DeliveryOptions({
   cartItem,
   selectedDeliveryOption,
   deliveryOptions = [],
   onDeliveryOptionChange,
+  loadCart
 }) {
   if (!cartItem) {
     return null;
   }
+
+  // eslint-disable-next-line no-unused-vars
+  const updateDeliveryOption = async (deliveryOption) => {
+    await axios.put(`/api/cart-items/${cartItem.productId}`, {
+      deliveryOptionId: deliveryOption.id
+    });
+    onDeliveryOptionChange?.(cartItem.productId, deliveryOption.id);
+    await loadCart?.();
+  };
 
   const fallbackOption = selectedDeliveryOption || deliveryOptions[0] || {};
   const activeOptionId = cartItem.deliveryOptionId ?? fallbackOption.id;
