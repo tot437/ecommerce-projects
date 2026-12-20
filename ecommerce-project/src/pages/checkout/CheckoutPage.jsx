@@ -1,8 +1,8 @@
-import { Link } from 'react-router';
-import './checkout-header.css';
-import './CheckoutPage.css';
-import { PaymentSummary } from './paymentSummary.jsx';
-import { OrderSummary } from './orderSummary.jsx';
+import { Link } from "react-router";
+import "./checkout-header.css";
+import "./CheckoutPage.css";
+import { PaymentSummary } from './PaymentSummary.jsx';
+import { OrderSummary } from './OrderSummary.jsx';
 import axios from 'axios';
 import { useState, useEffect } from 'react';
 

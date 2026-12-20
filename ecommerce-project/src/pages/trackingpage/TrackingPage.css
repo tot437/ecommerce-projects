@@ -13,6 +13,12 @@
   margin-right: auto;
 }
 
+.tracking-page .tracking-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
 .tracking-page .back-to-orders-link {
   display: inline-block;
   margin-bottom: 30px;

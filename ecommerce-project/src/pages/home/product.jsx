@@ -1,5 +1,8 @@
 import { useState } from 'react';
-import { formatMony } from '../../utils/mony.js';
+import { formatmoney } from '../../utils/mony.js';
+
+
+
 import axios from 'axios';
 
 export function Product({ product, loadCart }) {
@@ -10,7 +13,8 @@ export function Product({ product, loadCart }) {
   }
 
   return (
-    <div className="product-container">
+    <div className="product-container"
+      data-testid="product-container">
       <div className="product-image-container">
         <img
           className="product-image"
@@ -35,7 +39,7 @@ export function Product({ product, loadCart }) {
       </div>
 
       <div className="product-price">
-        {formatMony(product.priceCents)}
+        {formatmoney(product.priceCents)}
       </div>
 
       <div className="product-quantity-container">
